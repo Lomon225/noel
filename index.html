@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Joyeux Noël de LOMON</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #ffecd2 0%, #fcb69f 40%, #1b2735 100%);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,0.9) 0, rgba(255,255,255,0) 50px),
+                radial-gradient(circle, rgba(255,255,255,0.8) 0, rgba(255,255,255,0) 40px),
+                radial-gradient(circle, rgba(255,255,255,0.7) 0, rgba(255,255,255,0) 30px);
+            background-size: 200px 200px, 160px 160px, 120px 120px;
+            animation: snow 25s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes snow {
+            0% { transform: translateY(-100px); }
+            100% { transform: translateY(200px); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: min(420px, 90vw);
+            padding: 32px 28px 40px;
+            border-radius: 24px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.55),
+                0 0 40px rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 0 0, rgba(255,255,255,0.28), transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(255,215,0,0.22), transparent 50%);
+            opacity: 0.9;
+            mix-blend-mode: screen;
+            animation: glow 12s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%,100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(8px, -10px, 0); }
+        }
+
+        .tree {
+            position: relative;
+            margin: 0 auto 20px;
+            width: 110px;
+            height: 160px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .tree-part {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8px;
+            border-style: solid;
+            border-color: transparent;
+            border-bottom-color: #1faa59;
+        }
+
+        .tree-part:nth-child(1) {
+            bottom: 62px;
+            border-width: 0 20px 36px 20px;
+            filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.5));
+        }
+
+        .tree-part:nth-child(2) {
+            bottom: 40px;
+            border-width: 0 28px 44px 28px;
+            filter: drop-shadow(0 7px 7px rgba(0, 0, 0, 0.4));
+        }
+
+        .tree-part:nth-child(3) {
+            bottom: 18px;
+            border-width: 0 36px 52px 36px;
+            filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.5));
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 20px;
+            height: 26px;
+            transform: translateX(-50%);
+            border-radius: 6px;
+            background: linear-gradient(180deg, #7b4b2a 0%, #4e2b12 100%);
+        }
+
+        .tree-star {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(8deg);
+            font-size: 22px;
+            text-shadow: 0 0 12px rgba(255,255,255,0.8);
+            animation: starPulse 2.7s ease-in-out infinite;
+        }
+
+        @keyframes starPulse {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(8deg); opacity: 0.9; }
+            50% { transform: translateX(-50%) scale(1.15) rotate(8deg); opacity: 1; }
+        }
+
+        .lights {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .light {
+            width: 10px;
+            height: 14px;
+            border-radius: 60% 60% 55% 55%;
+            background: #ff4b5c;
+            box-shadow: 0 0 8px rgba(255, 75, 92, 0.9);
+            animation: blink 1.4s ease-in-out infinite alternate;
+        }
+
+        .light:nth-child(2) {
+            background: #ffe066;
+            box-shadow: 0 0 8px rgba(255, 224, 102, 0.9);
+            animation-delay: 0.3s;
+        }
+
+        .light:nth-child(3) {
+            background: #4dd0e1;
+            box-shadow: 0 0 8px rgba(77, 208, 225, 0.9);
+            animation-delay: 0.6s;
+        }
+
+        .light:nth-child(4) {
+            background: #ff8a5c;
+            box-shadow: 0 0 8px rgba(255, 138, 92, 0.9);
+            animation-delay: 0.9s;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.35; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(-2px); }
+        }
+
+        .title {
+            font-size: clamp(1.9rem, 4vw, 2.3rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            background: linear-gradient(120deg, #ffffff, #ffeaa7, #ff7675);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow:
+                0 0 18px rgba(0,0,0,0.45),
+                0 0 26px rgba(255,255,255,0.5);
+            animation: shimmer 6s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin-bottom: 16px;
+        }
+
+        .from {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .from span {
+            font-weight: 600;
+            color: #ffeaa7;
+        }
+
+        .message {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .signature {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 0.78rem;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+    <div class="snow"></div>
+
+    <div class="card">
+        <div class="tree">
+            <div class="tree-part"></div>
+            <div class="tree-part"></div>
+            <div class="tree-part"></div>
+            <div class="tree-trunk"></div>
+            <div class="tree-star">★</div>
+            <div class="lights">
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+            </div>
+        </div>
+
+        <h1 class="title">Joyeux Noël boss</h1>
+
+        <p class="subtitle">Que cette journée soit pleine de lumière, de paix et de bonnes vibes.</p>
+
+        <div class="from">
+            <span>Message spécial</span> de LOMON
+        </div>
+
+        <p class="message">
+            LOMON te souhaite un Noël rempli de joie et de beaux moments avec les personnes que tu aimes.
+        </p>
+
+        <p class="signature">
+            Merci d’être là. Merci pour toute cette année ensemble 🎄✨
+        </p>
+
+        <p class="footer-note">
+            Carte générée par LOMON – ton assistant virtuel.
+        </p>
+    </div>
+</body>
+</html>
